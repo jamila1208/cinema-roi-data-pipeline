@@ -93,3 +93,12 @@ $$\text{ROI} = \frac{\text{Revenue} - \text{Budget}}{\text{Budget}}$$
 * **One-click run:** Open **Jobs & Pipelines** -> `cinema_roi_pipeline` -> click **Run now**.
 * **Query results:** Open **SQL Editor**, attach the **Serverless Starter Warehouse**, and run `sql/analytics_queries.sql`.
 * **Repeatability:** Re-running the job skips already-landed raw files, replaces staged/quarantined movie records cleanly by `source_file` via Delta `replaceWhere`, and overwrites curated tables without duplicating records.
+
+## Stopping or Deleting Cloud Resources
+Databricks Free Edition uses **Serverless compute**, which automatically scales down and terminates after inactivity so no idle virtual machines accrue charges. To completely remove all project resources:
+1. Delete the Lakeflow Job `cinema_roi_pipeline` under **Jobs & Pipelines**.
+2. Run the following command in the **SQL Editor** to drop all volumes and Delta tables:
+   ```sql
+   DROP SCHEMA IF EXISTS workspace.cinema_project CASCADE;
+   ```
+3. Delete the `cinema_project` folder in **Workspace**.
